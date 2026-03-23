@@ -11,10 +11,10 @@ if (!fs.existsSync(UPLOADS_DIR)) {
 }
 
 const storage = multer.diskStorage({
-    destination: (req, file, cd) => cb(null, UPLOADS_DIR),
+    destination: (req, file, cb) => cb(null, UPLOADS_DIR),
     filename: (req, file, cb) => {
         const ext = path.extname(file.originalname);
-        cb(null, 'aluno_${req.params.id}_${Date.now()}${ext}');
+        cb(null, `aluno_${req.params.id}_${Date.now()}${ext}`);
     }
 });
 
@@ -23,10 +23,10 @@ export const upload = multer({ storage });
 export async function processarFoto(filePath) {
     const processado = await sharp(fs.readFileSync(filePath))
         .resize({ width: 800, withoutEnlargement: true })
-        .jped({ quality: 80 })
+        .jpeg({ quality: 80 })
         .toBuffer()
 
-    fs.whiteFileSync(filePath, processado);
+    fs.writeFileSync(filePath, processado);
     return filePath.replace(/\\/g, '/');
 }
 

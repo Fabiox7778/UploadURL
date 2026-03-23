@@ -10,7 +10,7 @@ export default class AlunoModel {
     }
 
     async criar() {
-        return prisma.alunos.create({
+        return prisma.aluno.create({
             data: {
                 nome: this.nome,
                 escola: this.escola,
@@ -21,7 +21,7 @@ export default class AlunoModel {
     }
 
     async atualizar() {
-        return prisma.alunos.update({
+        return prisma.aluno.update({
             where: { id: this.id },
             data: {
                 nome: this.nome,
@@ -33,7 +33,7 @@ export default class AlunoModel {
     }
 
     async deletar() {
-        return prisma.alunos.delete({ where: { id: this.id } });
+        return prisma.aluno.delete({ where: { id: this.id } });
     }
 
     static async buscarTodos(filtros = {}) {
@@ -43,11 +43,11 @@ export default class AlunoModel {
         if (filtros.escola) where.escola = { contains: filtros.escola, mode: 'insensitive' };
         if (filtros.turma) where.turma = { contains: filtros.turma, mode: 'insensitive' };
 
-        return prisma.alunos.findMany({ where, orderBy: { id: 'asc' } });
+        return prisma.aluno.findMany({ where, orderBy: { id: 'asc' } });
     }
 
     static async buscarPorId(id) {
-        const data = await prisma.alunos.findUnique({ where: { id } });
+        const data = await prisma.aluno.findUnique({ where: { id } });
         if (!data) return null;
         return new AlunoModel(data);
     }
